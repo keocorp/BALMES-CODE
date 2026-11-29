@@ -34,6 +34,7 @@
     <path class="p-facturacion" d="M32 0H74L92 18V41L76 57H32V37H64L68 33V24L64 20H32Z"/>
     <path class="p-web" d="M32 63H78L100 85V100L80 120H32V100H70L75 95V89L70 84H32Z"/>
   </symbol>
+  <symbol id="silueta" viewBox="0 0 200 230"><path d="M100 18c25 0 42 20 42 48 0 22-9 40-22 50v14c40 8 66 30 74 100H6c8-70 34-92 74-100v-14c-13-10-22-28-22-50 0-28 17-48 42-48Z"/></symbol>
 </svg>
 
 <header class="bar">
@@ -164,6 +165,82 @@
       <div><h3>Visión</h3>
       <p>Ser una empresa referente en soluciones tecnológicas y transformación digital, reconocida por la innovación, calidad y excelencia de nuestros servicios, generando valor sostenible para nuestros clientes y contribuyendo al desarrollo tecnológico de las organizaciones a nivel nacional e internacional.</p></div>
     </article>
+  </div>
+
+  <!-- Fundadores: la B es la entrada. Sin JavaScript se ven las tarjetas directamente. -->
+  <div class="equipo" id="equipo">
+    <div class="fundadores">
+      <h3 tabindex="-1">Quiénes están detrás</h3>
+      <div class="tarjetas">
+        <article class="tarjeta rodio">
+          <div class="giro">
+            <div class="cara">
+              <svg class="marca" viewBox="-2 -2 30 124" aria-hidden="true"><path d="M14 0H26V120H14L0 106V14Z"/></svg>
+              <svg class="silueta" viewBox="0 0 200 230" aria-hidden="true"><use href="#silueta"/></svg>
+              <span class="aviso-foto">Foto del tío</span>
+              <p class="nombre"><b>Su nombre</b><em>Cofundador · Gerente general</em></p>
+            </div>
+            <div class="reverso">
+              <svg class="marca" viewBox="-2 -2 30 124" aria-hidden="true"><path d="M14 0H26V120H14L0 106V14Z"/></svg>
+              <div>
+                <div class="rev-cabeza">
+                  <div class="rev-nombre"><b>Nombre y apellido del tío</b><em>Cofundador · Gerente general</em></div>
+                </div>
+                <p>Aquí va quién es: su experiencia, qué lo llevó a fundar BALMES CODE y de qué se encarga en la empresa.</p>
+                <ul><li>XX años en sistemas</li><li>Lidera la relación con clientes</li></ul>
+              </div>
+            </div>
+          </div>
+          <button class="voltear" type="button" aria-pressed="false" data-corto="Su nombre">Conocer a Su nombre</button>
+        </article>
+        <article class="tarjeta oro">
+          <div class="giro">
+            <div class="cara">
+              <svg class="marca" viewBox="30 -2 72 124" aria-hidden="true"><path d="M32 0H74L92 18V41L76 57H32V37H64L68 33V24L64 20H32ZM32 63H78L100 85V100L80 120H32V100H70L75 95V89L70 84H32Z"/></svg>
+              <svg class="silueta" viewBox="0 0 200 230" aria-hidden="true"><use href="#silueta"/></svg>
+              <span class="aviso-foto">Foto de Leandro</span>
+              <p class="nombre"><b>Leandro</b><em>Cofundador · Desarrollo</em></p>
+            </div>
+            <div class="reverso con-foto">
+              <div>
+                <div class="rev-cabeza">
+                  <div class="rev-nombre"><b><span class="sr">Leandro Pachas</span><span class="descifra" aria-hidden="true">Leandro Pachas</span></b><em>Cofundador · Desarrollo</em></div>
+                  <figure class="foto-dia"><img src="./fundadores/leandro-dia-a-dia.jpg" alt="Leandro en su día a día" width="480" height="600" loading="lazy" decoding="async"></figure>
+                </div>
+                <p>Programo desde hace dos años y cada proyecto lo trabajo en serio: lo construyo firme, lo pruebo hasta que no falle y te lo explico sin palabras raras. Tranquilo en el trato, fuerte con el trabajo.</p>
+                <ul><li>Programa el ERP, la facturación y las webs</li><li>Fuera del código: jugar o armar algún plan fuera de la rutina</li></ul>
+              </div>
+            </div>
+          </div>
+          <button class="voltear" type="button" aria-pressed="false" data-corto="Leandro">Conocer a Leandro</button>
+        </article>
+        <svg class="sello" viewBox="0 0 100 120" aria-hidden="true"><path class="r" d="M14 0H26V120H14L0 106V14Z"/><path class="o" d="M32 0H74L92 18V41L76 57H32V37H64L68 33V24L64 20H32ZM32 63H78L100 85V100L80 120H32V100H70L75 95V89L70 84H32Z"/></svg>
+      </div>
+    </div>
+
+    <div class="cerradura">
+      <svg class="cerradura-b" viewBox="0 0 100 120" overflow="visible" aria-hidden="true">
+        <defs>
+          <radialGradient id="luz-rodio" cx=".5" cy=".42" r=".75"><stop stop-color="#f7f9fb"/><stop offset=".42" stop-color="#aeb9c6"/><stop offset="1" stop-color="#4b5563"/></radialGradient>
+          <radialGradient id="luz-oro" cx=".36" cy=".42" r=".85"><stop stop-color="#fff1c6"/><stop offset=".34" stop-color="#e3af47"/><stop offset=".74" stop-color="#8f6112"/><stop offset="1" stop-color="#5c3d08"/></radialGradient>
+          <linearGradient id="luz-chispa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4cf" stop-opacity="0"/><stop offset=".5" stop-color="#fff4cf"/><stop offset="1" stop-color="#fff4cf" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g class="piezas">
+          <path class="p-palo" d="M14 0H26V120H14L0 106V14Z" fill="url(#luz-rodio)"/>
+          <path class="p-arriba" d="M32 0H74L92 18V41L76 57H32V37H64L68 33V24L64 20H32Z" fill="url(#luz-oro)"/>
+          <path class="p-abajo" d="M32 63H78L100 85V100L80 120H32V100H70L75 95V89L70 84H32Z" fill="url(#luz-oro)"/>
+        </g>
+        <rect class="chispa" x="28" y="-8" width="2" height="136" fill="url(#luz-chispa)"/>
+      </svg>
+      <p class="etiqueta e-rodio" aria-hidden="true"><i></i>Rodio · Su nombre</p>
+      <p class="etiqueta e-oro" aria-hidden="true"><i></i>Oro · Leandro</p>
+      <div class="cerradura-texto">
+        <p class="cerradura-titulo" aria-hidden="true">Dos piezas.<br><span>Una sola empresa.</span></p>
+        <p class="cerradura-lema">Detrás de BALMES CODE hay una familia que construye software.</p>
+        <button class="entrar" type="button">Conoce quiénes son <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <button class="de-nuevo" type="button"><span aria-hidden="true">↺</span> Ver la entrada de nuevo</button>
   </div>
 </section>
 
