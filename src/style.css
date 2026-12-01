@@ -230,6 +230,31 @@ section:not(.hero) { padding: clamp(72px, 9vw, 136px) var(--pad); }
 
 .tabs, .sum { display: none; }
 
+/* Caso real: la página del cliente dentro de una computadora y un celular */
+.caso { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 44px clamp(32px, 5vw, 80px); align-items: center;
+  margin-top: clamp(32px, 4vw, 56px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--rh-3); }
+.caso-ficha { display: grid; gap: 18px; justify-items: start; }
+.caso-ficha h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.caso-hechos { display: flex; flex-wrap: wrap; gap: 8px; }
+.caso-hechos li { padding: 6px 12px; border-radius: 8px; corner-shape: bevel; background: #ffffff8c; box-shadow: inset 0 0 0 1px var(--rh-3); font-size: .9rem; font-weight: 600; }
+.caso-equipos { --io: cubic-bezier(.77, 0, .175, 1); position: relative; padding: 0 9% 48px 0; }
+.eq-pc, .eq-cel { margin: 0; background: linear-gradient(160deg, #2a2e35, #16181c); box-shadow: 0 40px 60px -30px #1a1f2a99, inset 0 0 0 1px #d8ab4259; }
+.eq-pc { padding: 0 10px 10px; border-radius: 18px; corner-shape: bevel; }
+.eq-barra { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 4px; color: #aab1ba; font-size: .78rem; }
+.eq-barra i { width: 40px; height: 8px; background: radial-gradient(circle, #e2b448 3.5px, transparent 4px) 0 / 14px 8px repeat-x; opacity: .8; }
+.eq-barra span { flex: 1; padding: 3px 12px; border-radius: 6px; background: #ffffff12; text-align: center; }
+.eq-pantalla { container-type: size; overflow: hidden; background: #fff; }
+.eq-pc .eq-pantalla { aspect-ratio: 16 / 10; border-radius: 6px; }
+.eq-cel { position: absolute; right: 0; bottom: 0; width: 23%; padding: 7px; border-radius: 26px; }
+.eq-cel .eq-pantalla { aspect-ratio: 9 / 19; border-radius: 19px; }
+.eq-pantalla img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--io); }
+/* En PC, al pasar el cursor, la página baja despacio de arriba a abajo; al salir vuelve arriba */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Misma duración y curva en los dos equipos: empiezan y llegan al final juntos */
+  .caso-equipos:hover .eq-pantalla img { transform: translateY(calc(-100% + 100cqh)); transition: transform 12s cubic-bezier(.45, 0, .55, 1); }
+}
+@supports not (corner-shape: bevel) { .eq-pc { border-radius: 14px; } }
+
 /* Proceso */
 .proc { background: var(--rh-0); }
 .proc ol { --k: 0; position: relative; counter-reset: n; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 56px; padding-top: 34px; }
@@ -589,10 +614,15 @@ footer { container-type: inline-size; }
   .fact.issued .pos { order: 2; }
   .paper { min-height: 0; padding: 30px 20px 84px; }
 
-  .web { gap: 20px; }
   .web { gap: 14px; }
   .builder { display: contents; }
   .web .more { order: 3; justify-self: start; }
+  .caso { order: 4; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 18px; padding-top: 28px; }
+  .caso-equipos { padding: 0 12% 28px 0; }
+  .eq-pc { padding: 0 6px 6px; border-radius: 12px; }
+  .eq-barra { height: 26px; font-size: .7rem; }
+  .eq-cel { width: 27%; padding: 5px; border-radius: 18px; }
+  .eq-cel .eq-pantalla { border-radius: 13px; }
   .builder > .seg legend, .builder > .tones legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tones { width: 100%; }
   .tones label { flex: 1; height: 44px; }
